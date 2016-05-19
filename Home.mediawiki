@@ -45,3 +45,6 @@ test/testSolves.i.js contains a bunch of tests that can be used as reference whe
 
 * esprima
 * escodegen
+
+== buildingBlocks.js ==
+This file contains the building blocks that are available for creating new specs
