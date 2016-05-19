@@ -39,3 +39,9 @@ setOptions({ maxAstNodes: 25 })
 </pre>
 
 This will raise the  maximum number of AST (abstrasct syntax tree) nodes to 25 (20 being the default value for this).
+
+== testSolves.i.js ==
+testSolves.i.js contains a bunch of tests that can be used as reference when creating new specifications. To actually run testSolves.i.js you also need to have the following modules installed via npm:
+
+* esprima
+* escodegen
