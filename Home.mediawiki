@@ -1,0 +1,8 @@
+Welcome to the inductive.js wiki!
+
+== Options ==
+Options can be set/overridden per specification by adding a nested call to setOptions() which accepts a hash/object as its argument, e.g.:
+
+<code>
+setOptions({ maxAstNodes: 25 })
+</code>
