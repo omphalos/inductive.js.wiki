@@ -1,5 +1,17 @@
 Welcome to the inductive.js wiki!
 
+== Macros ==
+as() has one of two purposes. Either it's used to label test cases, or it's inside of express, which is used to create building blocks from scratch (essentially via a macro system)
+
+Here is an example of using as to label a test case:
+
+<pre>specify('add',
+  given(1, 2,
+    shouldReturn(3),
+    as('adding 1 and 2 should return 3')),
+  use('Number+'))
+</pre>
+
 == Composable specs ==
 To use a spec in another spec, just assign it to a JavaScript variable, and refer to it in the use() call of the other spec. 
 
