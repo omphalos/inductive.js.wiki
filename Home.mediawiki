@@ -6,3 +6,5 @@ Options can be set/overridden per specification by adding a nested call to setOp
 <code>
 setOptions({ maxAstNodes: 25 })
 </code>
+
+This will raise the  maximum number of AST (abstrasct syntax tree) nodes to 25 (20 being the default value for this).
