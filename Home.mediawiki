@@ -48,3 +48,6 @@ test/testSolves.i.js contains a bunch of tests that can be used as reference whe
 
 == buildingBlocks.js ==
 This file contains the building blocks that are available for creating new specs
+
+== The solver ==
+The solver runs BFS, it is implemented in lib/specs/Specification.js
