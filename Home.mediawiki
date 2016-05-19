@@ -8,7 +8,7 @@ For instance, consider the following snippet from tests/testSolves.i.js:
 var doubleIt = specify('doubleIt',
 given(1, shouldReturn(2)),
 use('Number+'))
-<pre>
+</pre>
 
 
 This makes the specified function available as '''doubleIt''', so that it can be used later:
