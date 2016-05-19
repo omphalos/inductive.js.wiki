@@ -4,26 +4,26 @@ Welcome to the inductive.js wiki!
 To use a spec in another spec, just assign it to a JavaScript variable, and refer to it in the use() call of the other spec. 
 
 For instance, consider the following snippet from tests/testSolves.i.js:
-
-<code>
+<pre>
 var doubleIt = specify('doubleIt',
 given(1, shouldReturn(2)),
 use('Number+'))
-</code>
+<pre>
+
 
 This makes the specified function available as '''doubleIt''', so that it can be used later:
 
-<code>
+<pre>
 var double2 = specify('double2',
 givenNoArgs(shouldReturn(4)),
 use(doubleIt, value(2)))
-</code>
+</pre>
 
 == Options ==
 Options can be set/overridden per specification by adding a nested call to setOptions() which accepts a hash/object as its argument, e.g.:
 
-<code>
+<pre>
 setOptions({ maxAstNodes: 25 })
-</code>
+</pre>
 
 This will raise the  maximum number of AST (abstrasct syntax tree) nodes to 25 (20 being the default value for this).
