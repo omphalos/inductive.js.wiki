@@ -65,6 +65,26 @@ setOptions({ maxAstNodes: 25 })
 
 This will raise the  maximum number of AST (abstrasct syntax tree) nodes to 25 (20 being the default value for this).
 
+For debugging purposes, you can change the verbosity of the solver, using one of these values (see lib/verbosityLevels.js):
+
+* quiet
+* solution
+* scope
+* astNodes
+* solutionAst
+* candidate
+* candidateAst
+* test
+* candidateSandboxed
+* traversal
+* expression
+* diagnostic
+
+<pre>
+setOptions({ verbosity: solutionAst })
+</pre>
+
+
 == testSolves.i.js ==
 test/testSolves.i.js contains a bunch of tests that can be used as reference when creating new specifications. To actually run testSolves.i.js you also need to have the following modules installed via npm:
 
@@ -102,17 +122,3 @@ square.use('Number+')
 
 == The solver ==
 The solver runs BFS, it is invoked in lib/specs/Specification.js and implemented in Solver.js
-For debugging purposes, you can change the verbosity of the solver, using one of these values (see lib/verbosityLevels.js):
-
-* quiet
-* solution
-* scope
-* astNodes
-* solutionAst
-* candidate
-* candidateAst
-* test
-* candidateSandboxed
-* traversal
-* expression
-* diagnostic
