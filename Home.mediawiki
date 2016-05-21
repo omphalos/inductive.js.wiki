@@ -80,6 +80,12 @@ The DeferredApiCall is used to translate the DSL syntactic sugar into OO-calls.
 For example:
 
 <pre>
+function declare(name) {
+  return DeferredApiCall.callChildren(arguments, function() {
+    return new Specification(name || '')
+  })
+}
+
 declare('square',
   given(3, shouldReturn(9)),
   use('*'))
