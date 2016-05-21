@@ -1,6 +1,7 @@
 Welcome to the inductive.js wiki!
 
 == Macros ==
+
 as() has one of two purposes. Either it's used to label test cases, or it's inside of express, which is used to create building blocks from scratch (essentially via a macro system)
 
 Here is an example of using as to label a test case:
@@ -11,6 +12,30 @@ Here is an example of using as to label a test case:
     as('adding 1 and 2 should return 3')),
   use('Number+'))
 </pre>
+
+Now, let's consider the following example <pre>@Map<('a | undefined)>[@String]</pre>
+<pre>@Map</pre> is a map type. 
+It is used to represent the hash table usage of objects in JavaScript. 
+
+Example:
+<pre>var map = { key1: 'value1', key2: 'value2' }
+console.log('key1 in map?', 'key1' in map) // true
+console.log('key2 in map?', 'key2' in map) // true
+console.log('key3 in map?', 'key3' in map) // false
+</pre>
+
+Map takes a type argument. In the example I just gave, the type would be string. So we would write this as Map<String>.
+
+Inductive.js also supports union types. A union type is denoted like this: (Number | String). This signifies a value that can be one of several types.
+
+Finally, inductive.js supports polymorphic types, call generic parameters in some languages. An example is an Array. Arrays can be of Numbers, Strings, or whatever. To represent this fact we have the ability to include type parameters. A type parameter looks like this: 'a. A generic array looks like Array<'a>.
+
+In this case Map<('a | undefined)> represents a Map that takes optional 'a values, or undefined. The building block you are looking at (OptionMap.get) does a look up on the Map object for a specific key.
+
+An example of an Map of option types might look like this:
+
+<pre>var map = { key1: 'str1', key2: 'str2', key3: undefined }</pre>
+This is a Map<String | undefined>. To look up a value we can do map['key2']. map['key2'] will return a String or undefined depending on what the map looks like.
 
 == Composable specs ==
 To use a spec in another spec, just assign it to a JavaScript variable, and refer to it in the use() call of the other spec. 
