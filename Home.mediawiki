@@ -102,3 +102,17 @@ square.use('Number+')
 
 == The solver ==
 The solver runs BFS, it is invoked in lib/specs/Specification.js and implemented in Solver.js
+For debugging purposes, you can change the verbosity of the solver, using one of these values (see lib/verbosityLevels.js):
+
+* quiet
+* solution
+* scope
+* astNodes
+* solutionAst
+* candidate
+* candidateAst
+* test
+* candidateSandboxed
+* traversal
+* expression
+* diagnostic
