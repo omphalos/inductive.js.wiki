@@ -48,6 +48,26 @@ test/testSolves.i.js contains a bunch of tests that can be used as reference whe
 
 == buildingBlocks.js ==
 This file contains the building blocks that are available for creating new specs
+===DeferredAPICall ===
+
+The DeferredApiCall is used to translate the DSL syntactic sugar into OO-calls.
+
+For example:
+
+<pre>
+declare('square',
+  given(3, shouldReturn(9)),
+  use('*'))
+</pre>
+
+This effectively gets translated by DeferredApiCall into:
+
+<pre>
+var square = declare('square')
+var scenario = square.given(3)
+var expectation = scenario.shouldReturn(9)
+square.use('Number+')
+</pre>
 
 == The solver ==
 The solver runs BFS, it is invoked in lib/specs/Specification.js and implemented in Solver.js
