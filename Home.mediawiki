@@ -122,3 +122,6 @@ square.use('Number+')
 
 == The solver ==
 The solver runs BFS, it is invoked in lib/specs/Specification.js and implemented in Solver.js
+
+== The traversal object ==
+The traversal object is a singly-linked persistent list (like a cons list or ML list) with head and tail properties. head contains an expression and the location of the expression in the AST. The location is specified by giving the cell a id and a parentID. tail is the optional next cons cell.
